@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#8a7bff"/>
+      <stop offset="1" stop-color="#5a45e0"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" fill="url(#bg)"/>
+  <!-- tangent -->
+  <rect x="116" y="148" width="280" height="270" rx="56" fill="#3f2fb0"/>
+  <rect x="116" y="124" width="280" height="264" rx="56" fill="#ffffff"/>
+  <text x="256" y="330" text-anchor="middle" font-family="Arial Rounded MT Bold, Arial, Helvetica, sans-serif"
+        font-weight="900" font-size="220" fill="#2b2f55">A</text>
+  <!-- stjärna -->
+  <path transform="translate(384 128) scale(1.5)" fill="#ffd23f" stroke="#e0a800" stroke-width="5" stroke-linejoin="round"
+        d="M0,-48 L13,-16 L47,-14 L21,8 L29,41 L0,23 L-29,41 L-21,8 L-47,-14 L-13,-16 Z"/>
+</svg>

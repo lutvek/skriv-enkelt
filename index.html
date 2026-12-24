@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>Skriv enkelt</title>
+<meta name="description" content="Lär dig skriva på tangentbord – bokstäver, ord och meningar som ett spel.">
+<meta name="theme-color" content="#6d5bf0">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Skriv">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="icon" type="image/png" href="icons/icon-180.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<!-- Osynligt fält som håller tangentbordsfokus på iPad -->
+<input id="trap" type="text" inputmode="none" autocomplete="off" autocorrect="off"
+       autocapitalize="none" spellcheck="false" aria-hidden="true" tabindex="-1">
+
+<main id="app">
+
+  <!-- HEM -->
+  <section class="screen active" id="home">
+    <header class="home-top">
+      <div class="chips">
+        <span class="chip" title="Dagar i rad">🔥 <b id="stat-streak">0</b></span>
+        <span class="chip" title="Stjärnor">⭐ <b id="stat-stars">0</b></span>
+        <span class="chip" title="Klistermärken">🎁 <b id="stat-stickers">0</b></span>
+      </div>
+      <button class="icon-btn" id="btn-settings" aria-label="Inställningar">⚙️</button>
+    </header>
+    <h1 class="logo"><span>S</span><span>k</span><span>r</span><span>i</span><span>v</span> <span>e</span><span>n</span><span>k</span><span>e</span><span>l</span><span>t</span></h1>
+    <p class="tagline">🦉 Vad vill du göra idag?</p>
+    <nav class="menu">
+      <button class="card c-purple" data-go="map"><kbd>1</kbd><span class="card-emoji">🗺️</span><span class="card-title">Äventyret</span><span class="card-sub">Samla stjärnor</span></button>
+      <button class="card c-blue" data-go="rain"><kbd>2</kbd><span class="card-emoji">🌧️</span><span class="card-title">Bokstavsregn</span><span class="card-sub">Fånga bokstäverna</span></button>
+      <button class="card c-orange" data-go="race"><kbd>3</kbd><span class="card-emoji">🏁</span><span class="card-title">Racet</span><span class="card-sub">Skriv fort, kör fort</span></button>
+      <button class="card c-pink" data-go="album"><kbd>4</kbd><span class="card-emoji">🎁</span><span class="card-title">Klistermärken</span><span class="card-sub">Din samling</span></button>
+    </nav>
+  </section>
+
+  <!-- KARTA -->
+  <section class="screen" id="map">
+    <header class="bar">
+      <button class="icon-btn" data-go="home" aria-label="Tillbaka">⬅️</button>
+      <h2>Äventyret</h2>
+      <span class="chip">⭐ <b id="map-stars">0</b></span>
+    </header>
+    <div class="scroll" id="worlds"></div>
+  </section>
+
+  <!-- SPELA NIVÅ -->
+  <section class="screen" id="play">
+    <header class="bar">
+      <button class="icon-btn" data-go="map" aria-label="Tillbaka">⬅️</button>
+      <div class="progress"><div class="progress-fill" id="play-progress"></div></div>
+      <button class="icon-btn" id="play-say" aria-label="Lyssna">🔊</button>
+    </header>
+    <div class="stage">
+      <div class="picture" id="play-emoji"></div>
+      <div class="tiles" id="play-tiles"></div>
+      <div class="hint" id="play-hint"></div>
+      <div class="praise" id="play-praise"></div>
+    </div>
+    <div class="kb" id="play-kb"></div>
+  </section>
+
+  <!-- RESULTAT -->
+  <section class="screen" id="result">
+    <div class="result-box">
+      <div class="result-emoji" id="res-emoji"></div>
+      <h2 id="res-title"></h2>
+      <div class="stars" id="res-stars"></div>
+      <div class="res-lines" id="res-lines"></div>
+      <div class="res-stickers" id="res-stickers"></div>
+      <div class="res-buttons" id="res-buttons"></div>
+    </div>
+  </section>
+
+  <!-- BOKSTAVSREGN -->
+  <section class="screen" id="rain">
+    <header class="bar">
+      <button class="icon-btn" data-go="home" aria-label="Tillbaka">⬅️</button>
+      <span class="chip big">⭐ <b id="rain-score">0</b></span>
+      <span class="chip big" id="rain-hearts">❤️❤️❤️</span>
+    </header>
+    <div class="field" id="rain-field">
+      <div class="sea">🌊🌊🌊🌊🌊🌊🌊🌊🌊🌊🌊🌊🌊🌊🌊🌊🌊🌊🌊🌊</div>
+      <div class="overlay" id="rain-overlay"></div>
+    </div>
+  </section>
+
+  <!-- RACET -->
+  <section class="screen" id="race">
+    <header class="bar">
+      <button class="icon-btn" data-go="home" aria-label="Tillbaka">⬅️</button>
+      <h2>Racet</h2>
+      <span class="chip">🏆 <b id="race-wins">0</b></span>
+    </header>
+    <div class="track" id="race-track">
+      <div class="lane"><span class="lane-name">Traktorn</span><span class="car" id="car-0">🚜</span></div>
+      <div class="lane me"><span class="lane-name">Du</span><span class="car" id="car-me">🏎️</span></div>
+      <div class="lane"><span class="lane-name">Polisen</span><span class="car" id="car-1">🚓</span></div>
+    </div>
+    <div class="stage">
+      <div class="picture small" id="race-emoji"></div>
+      <div class="tiles" id="race-tiles"></div>
+      <div class="hint" id="race-next"></div>
+      <div class="overlay" id="race-overlay"></div>
+    </div>
+    <div class="kb" id="race-kb"></div>
+  </section>
+
+  <!-- KLISTERMÄRKEN -->
+  <section class="screen" id="album">
+    <header class="bar">
+      <button class="icon-btn" data-go="home" aria-label="Tillbaka">⬅️</button>
+      <h2>Klistermärken</h2>
+      <span class="chip">🎁 <b id="album-count">0</b></span>
+    </header>
+    <div class="scroll"><div class="album-grid" id="album-grid"></div></div>
+  </section>
+
+  <!-- INSTÄLLNINGAR -->
+  <section class="screen" id="settings">
+    <header class="bar">
+      <button class="icon-btn" data-go="home" aria-label="Tillbaka">⬅️</button>
+      <h2>Inställningar</h2>
+      <span></span>
+    </header>
+    <div class="scroll">
+      <div class="settings-list" id="settings-list"></div>
+      <div class="tips">
+        <h3>Till dig som är vuxen</h3>
+        <p><b>Lägg på hemskärmen:</b> öppna sidan i Safari, tryck på dela-knappen och välj <i>Lägg till på hemskärmen</i>. Då öppnas appen i helskärm och fungerar även utan internet.</p>
+        <p><b>Fingrarna:</b> färgerna på skärmtangentbordet visar vilket finger som hör till vilken tangent. Pekfingrarna vilar på <b>F</b> och <b>J</b> (de har små knoppar).</p>
+        <p><b>Rösten</b> använder iPadens svenska röst. Saknas den går det att hämta under Inställningar → Hjälpmedel → Talat innehåll → Röster.</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+<div id="confetti" aria-hidden="true"></div>
+<script src="app.js"></script>
+</body>
+</html>

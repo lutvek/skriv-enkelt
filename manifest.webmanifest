@@ -1,0 +1,15 @@
+{
+  "name": "Skriv enkelt",
+  "short_name": "Skriv",
+  "description": "Lär dig skriva på tangentbord – bokstäver, ord och meningar som ett spel.",
+  "lang": "sv",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#e4f1ff",
+  "theme_color": "#6d5bf0",
+  "icons": [
+    { "src": "icons/icon-180.png", "sizes": "180x180", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
